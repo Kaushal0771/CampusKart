@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings | Campus Connect</title>
+    <link rel="stylesheet" href="/stylesheets/style3.css">
+</head>
+
+<body>
+
+    <%- include('partials/navbar1') %>
+
+    <main class="listings-container">
+
+        <div class="listings-heading">
+            <div>
+                <h1>My Listings</h1>
+                <p>Manage the products you have listed on campus.</p>
+            </div>
+
+            <a href="/add-product" class="add-btn">+ Add Product</a>
+        </div>
+
+        <div class="listing-summary">
+            <div class="summary-card">
+                <span>Total Listings</span>
+                <h2><%= products.length %></h2>
+            </div>
+        </div>
+
+        <% if (products.length === 0) { %>
+
+            <div class="empty-listings">
+                <h2>No products listed yet</h2>
+                <p>You haven't added anything to the marketplace.</p>
+                <a href="/add-product">List your first product</a>
+            </div>
+
+        <% } else { %>
+
+            <div class="products-grid">
+
+                <% products.forEach(product => { %>
+
+                    <div class="product-card">
+
+                        <div class="product-placeholder">
+                            <span>Product</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <span class="category">
+                                <%= product.category %>
+                            </span>
+
+                            <h3><%= product.title %></h3>
+
+                            <p class="description">
+                                <%= product.description %>
+                            </p>
+
+                            <div class="product-condition">
+                                Condition: <%= product.condition %>
+                            </div>
+
+                            
+<div class="product-bottom">
+
+    <h3>₹<%= product.price %></h3>
+
+    <% if (product.status === "Sold") { %>
+
+        <span class="sold-label">SOLD</span>
+
+    <% } else { %>
+
+        <div class="product-actions">
+
+            <a href="/edit-product/<%= product._id %>"
+               class="edit-btn">
+                Edit
+            </a>
+
+            <form action="/mark-sold/<%= product._id %>"
+                  method="POST">
+
+                <button type="submit" class="sold-btn">
+                    Mark as Sold
+                </button>
+
+            </form>
+
+            <form action="/delete-product/<%= product._id %>"
+                  method="POST"
+                  onsubmit="return confirm('Delete this listing?')">
+
+                <button type="submit" class="delete-btn">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

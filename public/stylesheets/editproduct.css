@@ -1,0 +1,131 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #26364a;
+}
+
+.edit-container {
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+}
+
+.edit-header {
+    margin-bottom: 30px;
+}
+
+.edit-header h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+    color: #26364a;
+}
+
+.edit-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #26364a;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #26364a;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #2d6fa9;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.cancel-btn,
+.update-btn {
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.cancel-btn {
+    color: #2d6fa9;
+    background: #eaf2fa;
+    border: 1px solid #2d6fa9;
+}
+
+.update-btn {
+    color: #ffffff;
+    background: #24a69a;
+    border: none;
+}
+
+.update-btn:hover {
+    background: #238f91;
+}
+
+.cancel-btn:hover {
+    background: #dceaf7;
+}
+
+@media (max-width: 600px) {
+    .edit-container {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .update-btn {
+        text-align: center;
+    }
+}

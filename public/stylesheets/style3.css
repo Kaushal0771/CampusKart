@@ -1,0 +1,269 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #26364a;
+}
+
+/* Main Container */
+
+.listings-container {
+    width: 90%;
+    max-width: 1370px;
+    margin: 45px auto;
+    min-height: 65vh;
+}
+
+/* Heading */
+
+.listings-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.listings-heading h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+    color: #26364a;
+}
+
+.listings-heading p {
+    color: #7b8797;
+    font-size: 15px;
+}
+
+/* Add Button */
+
+.add-btn {
+    background: #2d6fa9;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #245b8c;
+}
+
+/* Summary */
+
+.listing-summary {
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    width: 220px;
+    border: 1px solid #e9edf2;
+}
+
+.summary-card span {
+    color: #7b8797;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    margin-top: 10px;
+    font-size: 28px;
+    color: #2d6fa9;
+}
+
+/* Product Grid */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Product Card */
+
+.product-card {
+    background: white;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(38, 54, 74, 0.08);
+}
+
+/* Product Placeholder */
+
+.product-placeholder {
+    height: 180px;
+    background: #eef2f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #8190a0;
+    font-size: 14px;
+}
+
+/* Product Details */
+
+.product-details {
+    padding: 20px;
+}
+
+.category {
+    display: inline-block;
+    color: #238f91;
+    background: #e5f5f3;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.product-details h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #26364a;
+}
+
+.description {
+    color: #84909f;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.product-condition {
+    color: #758294;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.product-bottom {
+    border-top: 1px solid #edf0f3;
+    padding-top: 15px;
+}
+
+.product-bottom h3 {
+    color: #2d6fa9;
+    margin: 0;
+    font-size: 20px;
+}
+
+/* Empty Listings */
+
+.empty-listings {
+    background: white;
+    text-align: center;
+    padding: 70px 20px;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+}
+
+.empty-listings h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #26364a;
+}
+
+.empty-listings p {
+    color: #84909f;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.empty-listings a {
+    display: inline-block;
+    background: #2d6fa9;
+    color: white;
+    text-decoration: none;
+    padding: 12px 21px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.empty-listings a:hover {
+    background: #245b8c;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .listings-heading {
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        width: 100%;
+    }
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.product-actions a,
+.product-actions button {
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.edit-btn {
+    color: #2d6fa9;
+    background: #eaf2fa;
+    border: 1px solid #2d6fa9;
+}
+
+.sold-btn {
+    color: white;
+    background: #24a69a;
+    border: none;
+}
+
+.delete-btn {
+    color: #d9534f;
+    background: white;
+    border: 1px solid #d9534f;
+}
+
+.sold-label {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 12px;
+    background: #e5f5f3;
+    color: #238f91;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}

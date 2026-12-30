@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | Campus Connect</title>
+    <link rel="stylesheet" href="/stylesheets/style2.css">
+</head>
+
+<body>
+
+    <%- include('./partials/navbar1.ejs') %>
+
+    <div class="add-product-container">
+
+        <div class="form-heading">
+            <h1>Sell an Item</h1>
+            <p>Give your unused items a new home on campus.</p>
+        </div>
+
+        <form action="/add-product" method="POST">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" name="title"
+                    placeholder="e.g. Scientific Calculator"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description"
+                    placeholder="Describe your product..."
+                    rows="5" required></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" name="price"
+                        placeholder="Enter price"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books">Books</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Hostel Essentials">Hostel Essentials</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Product Condition</label>
+                <select name="condition" required>
+                    <option value="">Select condition</option>
+                    <option value="Brand New">Brand New</option>
+                    <option value="Like New">Like New</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+                <a href="/dashboard" class="cancel-btn">Cancel</a>
+                <button type="submit">List Product</button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <%- include('./partials/footer.ejs') %>
+
+</body>
+</html>

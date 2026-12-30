@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | Campus Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/marketplace.css">
+</head>
+
+<body>
+
+    <%- include('partials/navbar1') %>
+
+    <main class="marketplace-container">
+
+        <section class="marketplace-header">
+            <div>
+                <h1>Campus Marketplace</h1>
+                <p>Buy and sell everything within your campus.</p>
+            </div>
+
+            <a href="/add-product" class="sell-btn">
+                + Sell an Item
+            </a>
+        </section>
+
+        <form action="/marketplace" method="GET"
+              class="marketplace-search">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search books, electronics, cycles..."
+                value="<%= search || '' %>"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <section class="category-section">
+            <h3>Browse Categories</h3>
+
+            <div class="category-list">
+                <a href="/marketplace">All Items</a>
+                <a href="/marketplace?category=Books">Books</a>
+                <a href="/marketplace?category=Electronics">Electronics</a>
+                <a href="/marketplace?category=Cycles">Cycles</a>
+                <a href="/marketplace?category=Furniture">Furniture</a>
+                <a href="/marketplace?category=Accessories">Accessories</a>
+            </div>
+        </section>
+
+        <section class="products-section">
+
+            <div class="products-heading">
+                <h2>Available Products</h2>
+                <span><%= products.length %> Products</span>
+            </div>
+
+            <div class="product-grid">
+
+                <% if (products.length > 0) { %>
+
+                    <% products.forEach(product => { %>
+
+                        <div class="product-card">
+
+                            <div class="product-image">
+                                <% if (product.image) { %>
+                                    <img src="<%= product.image %>"
+                                         alt="<%= product.title %>">
+                                <% } else { %>
+                                    <div class="no-image">
+                                        <span>📦</span>
+                                        <p>No Image Available</p>
+                                    </div>
+                                <% } %>
+                            </div>
+
+                            <div class="product-info">
+
+                                <span class="product-category">
+                                    <%= product.category %>
+                                </span>
+
+                                <h3><%= product.title %></h3>
+
+                                <h2>₹<%= product.price %></h2>
+
+                                <p>
+                                    Condition: <%= product.condition %>
+                                </p>
+
+                                <p>
+                                    Seller: <%= product.seller.name %>
+                                </p>
+
+                                <a href="/product/<%= product._id %>"
+                                   class="view-product-btn">
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <div class="empty-marketplace">
+                        <h3>No products available yet!</h3>
+                        <p>Be the first student to sell something.</p>
+                        <a href="/add-product">List Your Product</a>
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

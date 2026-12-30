@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Campus Marketplace</title>
+
+    <link rel="stylesheet" href="/stylesheets/dashboard.css">
+</head>
+  <style>
+    
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #2868ad;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.profile-avatar:hover {
+    background-color: #1d528c;
+    transform: scale(1.05);
+}
+
+    </style>
+<body>
+<nav class="navbar">
+   <div class="logo">
+        Campus<span>Kart</span>
+    </div>
+    <% if (currentUser) { %>
+
+    <div class="profile-menu">
+        
+<% if (currentUser) { %>
+
+    <a href="/profile" class="profile-avatar">
+        <%= currentUser.name
+            .split(" ")
+            .filter(word => word.length > 0)
+            .slice(0, 2)
+            .map(word => word[0].toUpperCase())
+            .join("") %>
+    </a>
+
+<% } %>
+
+    </div>
+
+<% } %>
+</nav>
+    <main class="dashboard">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-tag">STUDENT DASHBOARD</p>
+                <h1>Welcome back, <%= user.name %>!</h1>
+                <p>Discover, buy and sell within your campus community.</p>
+            </div>
+
+            <a href="/add-product" class="sell-btn">
+                + Sell an Item
+            </a>
+        </section>
+
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <p>Marketplace</p>
+                <a href="/marketplace"><h2>Explore</h2></a>
+                
+                <span>Discover campus products</span>
+            </div>
+
+            <div class="stat-card">
+                <p>My Listings</p>
+                <a href="/my-listings"><h2>Manage</h2></a>
+                <span>Manage your products</span>
+            </div>
+
+            <div class="stat-card">
+                <p>My Account</p>
+                <a href="/profile"><h2>Student</h2></a>
+                <span>Your campus profile</span>
+            </div>
+
+        </section>
+
+
+        <!-- Main Actions -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Explore Campus Marketplace</h2>
+                <p>Everything you need, all in one place.</p>
+            </div>
+
+            <div class="action-container">
+
+                <div class="action-card">
+                    <div class="action-icon">🛍️</div>
+                    <h3>Browse Products</h3>
+                    <p>Find books, electronics, accessories and more listed by fellow students.</p>
+                    <a href="/marketplace">Explore Marketplace →</a>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">💰</div>
+                    <h3>Sell Your Products</h3>
+                    <p>Have something you no longer need? List it and connect with other students.</p>
+                    <a href="/add-product">Start Selling →</a>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">📦</div>
+                    <h3>My Listings</h3>
+                    <p>View and manage the products you have listed for sale.</p>
+                    <a href="/my-listings">View Listings →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Account Section -->
+        <section class="account-section">
+
+            <div>
+                <h2>Your Campus Account</h2>
+                <p>Manage your student marketplace experience.</p>
+            </div>
+
+            <div class="account-links">
+                <a href="/profile">My Profile</a>
+                <a href="/logout">Logout</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+    <div class="footer-logo">
+        Campus<span>Kart</span>
+    </div>
+
+    <p>A marketplace built for the NIT Durgapur community.</p>
+
+    
+
+    <p class="copyright">
+        © 2026 CampusKart. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf0f4;
+    background: #ffffff;
+}
+.logo, .footer-logo {
+
+    font-size: 25px;
+    font-weight: 800;
+    color: #142b4a;
+}
+
+.logo span, .footer-logo span {
+    color: #13a89e;
+}
+a {
+  text-decoration: none;
+}
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #53647a;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #13a89e;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #253047;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #e8edf4;
+}
+
+.welcome-tag {
+    color: #3978c5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #788397;
+    line-height: 1.6;
+}
+
+.sell-btn {
+    background: #2868ad;
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.sell-btn:hover {
+    background: #1d528c;
+}
+
+/* Statistics */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e8edf4;
+}
+
+.stat-card p {
+    color: #788397;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 23px;
+    margin: 12px 0 7px;
+    color: #2868ad;
+}
+
+.stat-card span {
+    color: #929bad;
+    font-size: 13px;
+}
+
+/* Main Actions */
+
+.dashboard-section {
+    margin-bottom: 40px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #788397;
+    font-size: 14px;
+}
+
+.action-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.action-card {
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    border: 1px solid #e8edf4;
+    transition: 0.2s;
+}
+
+.action-card:hover {
+    border-color: #8bb5df;
+    transform: translateY(-3px);
+}
+
+.action-icon {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.action-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.action-card p {
+    color: #788397;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 72px;
+    margin-bottom: 20px;
+}
+
+.action-card a {
+    color: #2868ad;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.action-card a:hover {
+    color: #174777;
+}
+
+/* Account Section */
+
+.account-section {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.account-section h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.account-section p {
+    color: #788397;
+    font-size: 14px;
+}
+
+.account-links {
+    display: flex;
+    gap: 20px;
+}
+
+.account-links a {
+    color: #2868ad;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .welcome-section,
+    .account-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats-container,
+    .action-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .account-links {
+        flex-wrap: wrap;
+    }
+        .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+}
+.footer {
+    padding: 40px 8%;
+    border-top: 1px solid #edf0f4;
+    text-align: center;
+}
+
+.footer-logo {
+    margin-bottom: 12px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #8290a1;
+}
+
+.copyright {
+    margin-top: 25px;
+    font-size: 11px !important;
+}
